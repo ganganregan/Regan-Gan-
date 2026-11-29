@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {
+      "name": "Web Portfolio",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    },
+    "workbench.startupEditor": "readme"
+  }
+}

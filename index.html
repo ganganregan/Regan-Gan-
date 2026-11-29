@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal developer portfolio showcasing projects, skills, and experience." />
+  <title>Regan (Gan) — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="intro-active">
+  <div class="clock-intro" id="clock-intro" role="dialog" aria-modal="true" aria-label="Intro timepiece">
+    <div class="clock-intro-inner" id="clock-intro-inner">
+      <div class="clock-stage" id="clock-stage">
+        <div class="clock-halo" aria-hidden="true"></div>
+        <div class="clock-shockwave" id="clock-shockwave" aria-hidden="true"></div>
+        <div class="clock-burst-layer" id="clock-burst-layer" aria-hidden="true"></div>
+        <svg class="clock-svg" viewBox="0 0 400 400" role="img" aria-label="Roman numeral analog clock stopping at 07:08">
+          <defs>
+            <linearGradient id="gold-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f9e596" />
+              <stop offset="45%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#8c6818" />
+            </linearGradient>
+            <linearGradient id="gold-hand" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff0b8" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e761e" />
+            </linearGradient>
+            <radialGradient id="dial-surface" cx="50%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#19171e" />
+              <stop offset="65%" stop-color="#0d0c10" />
+              <stop offset="100%" stop-color="#050507" />
+            </radialGradient>
+          </defs>
+
+          <circle cx="200" cy="200" r="192" fill="none" stroke="url(#gold-ring)" stroke-width="2.5" opacity="0.85" />
+          <circle cx="200" cy="200" r="184" fill="url(#dial-surface)" stroke="url(#gold-ring)" stroke-width="4" />
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#d4af37" stroke-width="0.75" opacity="0.32" />
+          <circle cx="200" cy="200" r="102" fill="none" stroke="#d4af37" stroke-width="0.75" stroke-dasharray="2 5" opacity="0.28" />
+
+          <text x="200" y="132" text-anchor="middle" class="clock-brand">REGAN · GAN</text>
+          <text x="200" y="274" text-anchor="middle" class="clock-subbrand">TIMELESS EDITION</text>
+
+          <g id="clock-ticks"></g>
+          <g id="clock-numerals"></g>
+
+          <g id="clock-hour-hand" transform="rotate(0 200 200)">
+            <polygon points="200,98 206,200 200,218 194,200" fill="url(#gold-hand)" />
+          </g>
+
+          <g id="clock-minute-hand" transform="rotate(0 200 200)">
+            <polygon points="200,56 204.2,200 200,224 195.8,200" fill="#f5efe6" stroke="#d4af37" stroke-width="0.8" />
+          </g>
+
+          <g id="clock-second-hand" transform="rotate(0 200 200)">
+            <line x1="200" y1="236" x2="200" y2="48" stroke="#f3d678" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="200" cy="236" r="3" fill="#d4af37" />
+          </g>
+
+          <circle cx="200" cy="200" r="9" fill="url(#gold-ring)" />
+          <circle cx="200" cy="200" r="4" fill="#08080a" />
+        </svg>
+      </div>
+
+      <div class="clock-minimal-caption">
+        <span class="clock-readout" id="clock-readout">00.00</span>
+      </div>
+    </div>
+
+    <button type="button" class="clock-skip-link" id="clock-skip-btn">
+      Skip &rarr;
+    </button>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text" id="brand-name">Regan (Gan)</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link" data-section-nav="skills">Skills</a>
+        <a href="#experience" class="nav-link">Achievements</a>
+        <a href="#contact" class="nav-link" data-section-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#skills" class="mobile-nav-link" data-section-nav="skills">Skills</a>
+      <a href="#experience" class="mobile-nav-link">Achievements</a>
+      <a href="#contact" class="mobile-nav-link" data-section-nav="contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill" id="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status-text">Student</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name">Regan (Gan)</span>.<br />
+            <span id="hero-headline">Gan suka Tahu.</span>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Portofolio pribadi Regan (Gan) — pelajar, pembuat proyek Hydrological Smart Rain Simulator &amp; Smart Waste Bin, serta juara 1 STEAM.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" id="hero-contact-cta">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials" id="hero-socials" aria-label="Social links"></div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Developer profile preview">
+          <div class="code-card">
+            <div class="code-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">js/portfolio-data.js</span>
+              <span class="code-badge">VS Code Ready</span>
+            </div>
+            <pre class="code-body"><code id="hero-code-preview"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About</span>
+          <h2 class="section-title">Student, Builder &amp; STEAM Achiever</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal" id="about-copy"></div>
+          <div class="stats-grid reveal" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Selected Work</span>
+          <h2 class="section-title">Projects &amp; Case Studies</h2>
+          <p class="section-description">
+            Filter by category or search by technology to inspect architecture and outcomes.
+          </p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+          <label class="search-box">
+            <span class="sr-only">Search projects</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input type="search" id="project-search" placeholder="Filter by tech or keyword..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+        <p class="empty-state" id="projects-empty" hidden>No matching projects found. Try clearing your filter.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Capabilities</span>
+          <h2 class="section-title">Skills &amp; Tooling</h2>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Journey</span>
+          <h2 class="section-title">Achievements &amp; Journey</h2>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <span class="section-eyebrow">05 / Contact</span>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="contact-copy" id="contact-copy">
+              Send a message or copy my email directly.
+            </p>
+
+            <div class="email-box" id="email-box">
+              <span class="email-label">Direct email</span>
+              <div class="email-row">
+                <a href="#" class="email-address" id="contact-email"></a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-meta" id="contact-location"></div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="sender-name">Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-email">Email</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about what you're building..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">&copy; 2026 Regan (Gan). Built with clean HTML, CSS &amp; JS.</p>
+      <a href="#top" class="footer-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
